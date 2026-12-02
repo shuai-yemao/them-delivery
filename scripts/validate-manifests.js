@@ -1,11 +1,13 @@
 'use strict';
 
-const { validateDescriptor } = require('../../../packages/contracts');
+const { validateDescriptor } = require('../lib/contracts');
 const descriptor = require('../descriptor.json');
 const packageMetadata = require('../package.json');
 const plugin = require('../plugin.json');
 const codex = require('../.codex-plugin/plugin.json');
 const cursor = require('../.cursor-plugin/plugin.json');
+const codexMarketplace = require('../.agents/plugins/marketplace.json');
+const cursorMarketplace = require('../.cursor-plugin/marketplace.json');
 
 function validateManifests() {
   const errors = [];
@@ -16,10 +18,17 @@ function validateManifests() {
     if (manifest.name && manifest.name !== descriptor.id) errors.push(`${name} name differs`);
     if (manifest.version !== descriptor.version) errors.push(`${name} version differs`);
   }
+  if (codexMarketplace.interface?.displayName !== 'THEM DevOps') errors.push('Codex marketplace display name mismatch');
+  if (!Array.isArray(codexMarketplace.plugins) || codexMarketplace.plugins.length !== 1
+    || codexMarketplace.plugins[0]?.name !== descriptor.id) errors.push('Codex marketplace must register only this plugin');
+  if (!Array.isArray(cursorMarketplace.plugins) || cursorMarketplace.plugins.length !== 1
+    || cursorMarketplace.plugins[0]?.name !== descriptor.id) errors.push('Cursor marketplace must register only this plugin');
+  else if (cursorMarketplace.plugins[0].source !== '.'
+    || !cursorMarketplace.plugins[0].description?.startsWith('THEM DevOps')) errors.push('Cursor marketplace metadata mismatch');
   if (packageMetadata.name !== descriptor.id || packageMetadata.version !== descriptor.version) {
     errors.push('package metadata identity differs');
   }
-  if (JSON.stringify(plugin.hosts) !== JSON.stringify(['codex', 'cursor'])) errors.push('host list differs from approved MVP');
+  if (JSON.stringify(plugin.hosts) !== JSON.stringify(['codex', 'cursor'])) errors.push('host list differs from package scope');
   for (const [name, manifest] of Object.entries({ plugin, codex, cursor })) {
     if (!manifest.skills) errors.push(`${name} has no skills root`);
   }
@@ -31,7 +40,7 @@ if (require.main === module) {
   if (!result.valid) {
     console.error(result.errors.join('\n'));
     process.exitCode = 1;
-  } else console.log('DevOps manifests validated: package, plugin, Codex, Cursor');
+  } else console.log('THEM DevOps manifests validated: package, plugin, Codex, Cursor');
 }
 
 module.exports = { validateManifests };

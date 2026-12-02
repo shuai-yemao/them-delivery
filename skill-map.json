@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "plugin": "mcu-workbench-devops",
+  "skills": [
+    { "id": "tools-build", "path": "skills/tools-build" },
+    { "id": "tools-linker", "path": "skills/tools-linker" },
+    { "id": "tools-flash", "path": "skills/tools-flash" },
+    { "id": "tools-git", "path": "skills/tools-git" },
+    { "id": "tools-release", "path": "skills/tools-release" },
+    { "id": "build-cmake", "path": "skills/build-cmake" },
+    { "id": "build-iar", "path": "skills/build-iar" },
+    { "id": "build-idf", "path": "skills/build-idf" },
+    { "id": "build-keil", "path": "skills/build-keil" },
+    { "id": "build-makefile", "path": "skills/build-makefile" },
+    { "id": "build-platformio", "path": "skills/build-platformio" },
+    { "id": "flash-idf", "path": "skills/flash-idf" },
+    { "id": "flash-jlink", "path": "skills/flash-jlink" },
+    { "id": "flash-keil", "path": "skills/flash-keil" },
+    { "id": "flash-openocd", "path": "skills/flash-openocd" },
+    { "id": "flash-platformio", "path": "skills/flash-platformio" },
+    { "id": "embedded-build-flash-debug", "path": "skills/embedded-build-flash-debug" }
+  ]
+}

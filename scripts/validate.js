@@ -2,23 +2,29 @@
 
 const fs = require('fs');
 const path = require('path');
-const { validateDescriptor } = require('../../../packages/contracts');
-const { pluginSkills } = require('../../../skills/catalog');
+const { validateManifests } = require('./validate-manifests');
 const pluginRoot = path.resolve(__dirname, '..');
-const descriptor = require('../descriptor.json');
-const plugin = require('../plugin.json');
-const packageMetadata = require('../package.json');
+const SKILL_MAP = JSON.parse(fs.readFileSync(path.join(pluginRoot, 'skill-map.json'), 'utf8'));
 
 function validatePlugin() {
-  const errors = [];
-  if (plugin.id !== descriptor.id || packageMetadata.name !== descriptor.id) errors.push('plugin package IDs differ');
-  if (plugin.version !== descriptor.version || packageMetadata.version !== descriptor.version) errors.push('plugin package versions differ');
-  if (!validateDescriptor(descriptor).valid) errors.push(...validateDescriptor(descriptor).errors);
-  const skills = pluginSkills('mcu-workbench-devops');
-  if (!skills.length) errors.push('DevOps catalog has no plugin Skills');
+  const errors = [...validateManifests().errors];
+  const skills = Array.isArray(SKILL_MAP.skills) ? SKILL_MAP.skills : [];
+  if (SKILL_MAP.plugin !== 'mcu-workbench-devops') errors.push('skill-map.json: plugin ID mismatch');
+  if (skills.length !== 17) errors.push(`expected 17 registered Skills, found ${skills.length}`);
+  const ids = new Set();
   for (const skill of skills) {
-    const skillFile = path.join(pluginRoot, 'skills', skill.id, 'SKILL.md');
-    if (!fs.existsSync(skillFile)) errors.push(`missing plugin Skill: ${skill.id}`);
+    if (!skill || typeof skill.id !== 'string' || ids.has(skill.id)) {
+      errors.push(`invalid or duplicate Skill entry: ${skill && skill.id}`);
+      continue;
+    }
+    ids.add(skill.id);
+    const skillPath = path.resolve(pluginRoot, skill.path || '');
+    const relative = path.relative(pluginRoot, skillPath);
+    if (relative.startsWith('..') || path.isAbsolute(relative)) {
+      errors.push(`Skill path escapes the plugin: ${skill.path}`);
+      continue;
+    }
+    if (!fs.existsSync(path.join(skillPath, 'SKILL.md'))) errors.push(`missing plugin Skill: ${skill.id}`);
   }
   if (errors.length) return { valid: false, errors };
   return { valid: true, skillCount: skills.length };
@@ -29,7 +35,7 @@ if (require.main === module) {
   if (!result.valid) {
     console.error(result.errors.join('\n'));
     process.exitCode = 1;
-  } else console.log(`DevOps plugin validation passed: ${result.skillCount} Skills`);
+  } else console.log(`THEM DevOps validation passed: ${result.skillCount} Skills`);
 }
 
 module.exports = { validatePlugin };

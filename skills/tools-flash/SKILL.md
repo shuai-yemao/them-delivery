@@ -24,4 +24,4 @@ J-Link 的工具版本、探针安全边界和源码关联见 [`jlink-evidence.m
 
 ## 输出
 
-给出探针/端口配置、完整烧录命令、校验方式和失败后的最小复现信息。构建问题交接 [`tools-build`](../tools-build/SKILL.md)，在线调试交接 [`tools-debug`](../../../mcu-workbench-observability/skills/tools-debug/SKILL.md)。
+给出探针/端口配置、完整烧录命令、校验方式和失败后的最小复现信息。构建问题交接 [`tools-build`](../tools-build/SKILL.md)，在线调试交接 [THEM Observability 的 `tools-debug`](https://github.com/shuai-yemao/them-observability/tree/main/skills/tools-debug/SKILL.md)。

@@ -1,0 +1,12 @@
+{
+  "name": "them-devops",
+  "interface": { "displayName": "THEM DevOps" },
+  "plugins": [
+    {
+      "name": "mcu-workbench-devops",
+      "source": { "source": "url", "url": "https://github.com/shuai-yemao/them-devops" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

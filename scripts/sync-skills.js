@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
-const PROJECT_ROOT = path.resolve(PLUGIN_ROOT, '../..');
+const SOURCE_ID = 'https://github.com/shuai-yemao/them-devops';
 const SKILL_MAPPINGS = [
   { id: 'tools-build', projection: 'tools/tools-build' },
   { id: 'tools-linker', projection: 'tools/tools-linker' },
@@ -101,16 +101,16 @@ function currentProjectionHashes(projectRoot, mappings) {
 
 function syncSkills(options = {}) {
   const pluginRoot = path.resolve(options.pluginRoot || PLUGIN_ROOT);
-  const projectRoot = path.resolve(options.projectRoot || PROJECT_ROOT);
+  if (!path.isAbsolute(options.projectRoot || '')) {
+    throw new Error('An explicit absolute projectRoot is required; this utility never guesses a global workspace.');
+  }
+  const projectRoot = path.resolve(options.projectRoot);
   const sourceRoot = path.join(pluginRoot, 'skills');
   const mappings = options.skillMappings || SKILL_MAPPINGS;
   const projectionRoot = path.join(projectRoot, 'skills');
   const markerPath = path.join(projectionRoot, 'tools', '.devops-projections.json');
-  const source = path.relative(projectRoot, sourceRoot).replace(/\\/g, '/');
-  const frozenBaselinePath = path.join(projectRoot, 'codex/plugin-split/artifacts/external-skill-ownership/baseline-v1.5.json');
-  const baselineHashes = options.baselineHashes || (fs.existsSync(frozenBaselinePath)
-    ? Object.fromEntries(JSON.parse(fs.readFileSync(frozenBaselinePath, 'utf8')).items.flatMap((item) =>
-      (item.rootFiles || []).map((file) => [file.path.replace(/\\/g, '/'), file.sha256]))) : {});
+  const source = SOURCE_ID;
+  const baselineHashes = options.baselineHashes || {};
   let previousGeneratedFiles;
   let previousSkillIds = [];
   if (!isWithin(projectRoot, projectionRoot) || !isWithin(projectRoot, markerPath)) {
@@ -228,7 +228,11 @@ function syncSkills(options = {}) {
 
 if (require.main === module) {
   try {
-    const result = syncSkills();
+    const args = process.argv.slice(2);
+    if (args.length !== 2 || args[0] !== '--project-root' || !path.isAbsolute(args[1])) {
+      throw new Error('Usage: node scripts/sync-skills.js --project-root <absolute-project-path>');
+    }
+    const result = syncSkills({ projectRoot: args[1] });
     console.log(`DevOps Skill projections ${result.status}: ${result.markerPath}`);
   } catch (error) {
     console.error(`DevOps Skill projection failed: ${error.message}`);

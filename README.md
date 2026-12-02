@@ -1,0 +1,67 @@
+# THEM DevOps
+
+THEM 是 **TNSH's Embedded** 的缩写。THEM DevOps 为嵌入式工程提供构建、链接、烧录、Git 与发布 Skills。
+
+此仓库从 MCU Workbench 的 `mcu-workbench-devops` 插件拆分，保留原 plugin ID 与 17 个 Skill ID。插件携带本地 Skill map、契约校验 helper 和链接校验 helper；校验器只读取本仓，不依赖原仓库 catalog。
+
+## 使用
+
+### Codex
+
+将此仓库作为单插件 marketplace source 加入 Codex：
+
+```sh
+codex plugin marketplace add shuai-yemao/them-devops
+```
+
+随后在 Codex 的 Plugins 页面安装 `mcu-workbench-devops`。本仓 `.agents/plugins/marketplace.json` 只注册本插件。
+
+### Cursor 本地插件
+
+```sh
+git clone https://github.com/shuai-yemao/them-devops.git ~/.cursor/plugins/local/them-devops
+```
+
+如目录已存在，进入仓库运行 `git pull` 更新，然后在 Cursor 执行 **Developer: Reload Window**。Cursor manifest 按协议保留小写 kebab-case 插件 ID；marketplace 描述和此 README 使用 THEM DevOps 品牌名。
+
+### 本地验证
+
+```sh
+npm ci
+npm test
+npm run validate
+npm run validate:manifests
+npm run validate:links
+```
+
+Node.js 18 或更高版本用于验证；Jest 是开发依赖。
+
+### 将 Skills 复制到工程
+
+如需在项目的 `skills/` 下生成兼容副本，必须明确指定目标工程绝对路径：
+
+```sh
+npm run sync:skills -- --project-root /absolute/path/to/firmware-project
+```
+
+该命令不推断或扫描全局工作区；已有 marker 的文件被修改或目标位置包含未知文件时会拒绝覆盖。
+
+## 功能
+
+- 17 个构建、链接、烧录、Git 和发布 Skills，含 CMake、IAR、ESP-IDF、Keil、Makefile、PlatformIO 与调试器流程。
+- Codex 与 Cursor 单插件 manifests、插件 descriptor 与本地 Skill map 校验。
+- Markdown 相对链接闭包检查。
+- 可选项目 Skill 投影同步器要求显式目标项目路径，写入带源/hash marker，并对用户修改和未知文件拒绝覆盖。
+
+## 更新记录
+
+### 1.0.0 — 2026-12-02
+
+- 从冻结源提交 `98cbc31ce23fafe41393599cd817d0e37d325d19` 提取插件 Git 历史，保留原有两个插件提交。
+- 建立独立仓库 `shuai-yemao/them-devops`，保留插件内部 ID 和 Skill ID。
+- 增加本地 README、MIT 许可证、单插件 host manifests、Skill map、validators 和测试入口。
+- validator 改读本地 Skill map；不再依赖根 catalog 或全局注册器。
+
+## 许可
+
+本仓库采用 [MIT License](LICENSE)。
