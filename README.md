@@ -11,7 +11,7 @@ THEM 是 **TNSH's Embedded** 的缩写。THEM Delivery 为嵌入式工程提供�
 将此仓库作为单插件 marketplace source 加入 Codex：
 
 ```sh
-codex plugin marketplace add shuai-yemao/them-devops
+codex plugin marketplace add shuai-yemao/them-delivery
 ```
 
 随后在 Codex 的 Plugins 页面安装并识别显示名为 `THEM` 的插件。内部插件 ID 保持 `them-delivery`，便于沿用现有 Skill 注册与仓库身份。本仓 `.agents/plugins/marketplace.json` 只注册此插件。
@@ -19,7 +19,7 @@ codex plugin marketplace add shuai-yemao/them-devops
 ### Cursor 本地插件
 
 ```sh
-git clone https://github.com/shuai-yemao/them-devops.git ~/.cursor/plugins/local/them-devops
+git clone https://github.com/shuai-yemao/them-delivery.git ~/.cursor/plugins/local/them-delivery
 ```
 
 如目录已存在，进入仓库运行 `git pull` 更新，然后在 Cursor 执行 **Developer: Reload Window**。Cursor manifest 按协议保留小写 kebab-case 插件 ID；marketplace 描述和此 README 使用 THEM Delivery 品牌名。
@@ -60,7 +60,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 ### 1.0.0 — 2026-12-02
 
 - 从冻结源提交 `98cbc31ce23fafe41393599cd817d0e37d325d19` 提取插件 Git 历史，保留原有两个插件提交。
-- 建立独立仓库 `shuai-yemao/them-devops`，保留插件内部 ID 和 Skill ID。
+- 建立独立仓库 `shuai-yemao/them-delivery`，保留插件内部 ID 和 Skill ID。
 - 增加本地 README、MIT 许可证、单插件 host manifests、Skill map、validators 和测试入口。
 - validator 改读本地 Skill map；不再依赖根 catalog 或全局注册器。
 - 增补 `tools-git` 的注册、引用闭包和安全/生命周期交接契约回归测试。

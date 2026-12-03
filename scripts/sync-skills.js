@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
-const SOURCE_ID = 'https://github.com/shuai-yemao/them-devops';
+const SOURCE_ID = 'https://github.com/shuai-yemao/them-delivery';
 const SKILL_MAPPINGS = [
   { id: 'tools-build', projection: 'tools/tools-build' },
   { id: 'tools-linker', projection: 'tools/tools-linker' },
