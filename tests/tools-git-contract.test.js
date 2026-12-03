@@ -29,5 +29,7 @@ describe('THEM DevOps tools-git contract', () => {
     for (const term of ['git add -A', '逐项确认', '未执行的高风险操作', '验证待补', 'tools-quality', 'tools-build', 'tools-release']) {
       expect(content).toContain(term);
     }
+    expect(content).toContain('本地里程碑提交；预授权');
+    expect(content).toContain('不得扩展到未列出的文件');
   });
 });
