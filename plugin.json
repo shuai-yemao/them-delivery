@@ -1,11 +1,13 @@
 {
-  "id": "mcu-workbench-devops",
+  "id": "them-delivery",
   "version": "1.0.0",
   "description": "THEM Delivery：嵌入式构建、烧录、运行时观测、调试与发布闭环。",
   "skills": "./skills/",
-  "hosts": ["codex", "cursor"],
+  "hosts": [
+    "codex",
+    "cursor"
+  ],
   "compatibility": {
-    "aggregatePlugin": "mcu-workbench",
     "lifecycle": "explicit",
     "hotUnload": false
   }

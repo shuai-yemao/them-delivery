@@ -13,7 +13,7 @@ const skillMap = require('../skill-map.json');
 describe('DevOps plugin package contract', () => {
   test('exposes a valid descriptor and canonical source Skill IDs', () => {
     expect(validateDescriptor(plugin.descriptor).valid).toBe(true);
-    expect(plugin.descriptor.id).toBe('mcu-workbench-devops');
+    expect(plugin.descriptor.id).toBe('them-delivery');
     expect(plugin.sourceSkills).toEqual([
       'tools-build', 'tools-linker', 'tools-flash', 'tools-git', 'tools-release',
       'build-cmake', 'build-iar', 'build-idf', 'build-keil', 'build-makefile', 'build-platformio',
@@ -24,10 +24,10 @@ describe('DevOps plugin package contract', () => {
   });
 
   test('keeps package and Codex/Cursor manifest identity aligned', () => {
-    expect(packageMetadata.name).toBe('mcu-workbench-devops');
+    expect(packageMetadata.name).toBe('them-delivery');
     expect(hostManifests).toHaveLength(2);
     for (const manifest of hostManifests) {
-      expect(manifest.name).toBe('mcu-workbench-devops');
+      expect(manifest.name).toBe('them-delivery');
       expect(manifest.skills).toContain('./skills/');
     }
   });

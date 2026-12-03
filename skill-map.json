@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "plugin": "mcu-workbench-devops",
+  "plugin": "them-delivery",
   "skills": [
     {
       "id": "tools-build",

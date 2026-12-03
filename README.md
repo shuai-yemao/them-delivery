@@ -2,7 +2,7 @@
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Delivery 为嵌入式工程提供构建、烧录、运行观测、调试与发布闭环。
 
-此仓库从 MCU Workbench 的 `mcu-workbench-devops` 插件拆分，整合 DevOps、Observability 与 `embed-ai-tool`，共 30 个 Skill ID。插件携带本地 Skill map、契约校验 helper 和链接校验 helper；校验器只读取本仓，不依赖原仓库 catalog。
+此仓库从 MCU Workbench 的 `them-delivery` 插件拆分，整合 DevOps、Observability 与 `embed-ai-tool`，共 30 个 Skill ID。插件携带本地 Skill map、契约校验 helper 和链接校验 helper；校验器只读取本仓，不依赖原仓库 catalog。
 
 ## 使用
 
@@ -14,7 +14,7 @@ THEM 是 **TNSH's Embedded** 的缩写。THEM Delivery 为嵌入式工程提供�
 codex plugin marketplace add shuai-yemao/them-devops
 ```
 
-随后在 Codex 的 Plugins 页面安装 `mcu-workbench-devops`。本仓 `.agents/plugins/marketplace.json` 只注册本插件。
+随后在 Codex 的 Plugins 页面安装并识别显示名为 `THEM` 的插件。内部插件 ID 保持 `them-delivery`，便于沿用现有 Skill 注册与仓库身份。本仓 `.agents/plugins/marketplace.json` 只注册此插件。
 
 ### Cursor 本地插件
 
@@ -71,4 +71,4 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 
 ## 闭环入口与迁移
 
-`embed-ai-tool` 负责安装引导和模糊请求路由，`embedded-build-flash-debug` 负责构建、烧录、调试入口及观察、发布阶段交接。合并插件包含原 DevOps 17 个、Observability 12 个和总控 1 个，共 30 个 Skills。原 Observability 用户更新为 `mcu-workbench-devops`，原 Skill ID 保留。阶段证据采用 Workflow 项目文档格式。
+`embed-ai-tool` 负责安装引导和模糊请求路由，`embedded-build-flash-debug` 负责构建、烧录、调试入口及观察、发布阶段交接。合并插件包含原 DevOps 17 个、Observability 12 个和总控 1 个，共 30 个 Skills。原 Observability 用户更新为 `them-delivery`，原 Skill ID 保留。阶段证据采用 Workflow 项目文档格式。

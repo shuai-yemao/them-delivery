@@ -18,7 +18,7 @@ function validateManifests() {
     if (manifest.name && manifest.name !== descriptor.id) errors.push(`${name} name differs`);
     if (manifest.version !== descriptor.version) errors.push(`${name} version differs`);
   }
-  if (codexMarketplace.interface?.displayName !== 'THEM Delivery') errors.push('Codex marketplace display name mismatch');
+  if (codexMarketplace.interface?.displayName !== 'THEM') errors.push('Codex marketplace display name mismatch');
   if (!Array.isArray(codexMarketplace.plugins) || codexMarketplace.plugins.length !== 1
     || codexMarketplace.plugins[0]?.name !== descriptor.id) errors.push('Codex marketplace must register only this plugin');
   if (!Array.isArray(cursorMarketplace.plugins) || cursorMarketplace.plugins.length !== 1

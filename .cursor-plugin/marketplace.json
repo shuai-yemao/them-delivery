@@ -4,7 +4,7 @@
   "metadata": { "description": "THEM Delivery — embedded build, flash, observation, debug and release Skills." },
   "plugins": [
     {
-      "name": "mcu-workbench-devops",
+      "name": "them-delivery",
       "source": ".",
       "description": "THEM Delivery: embedded build, flash, runtime observation, debug and release lifecycle.",
       "version": "1.0.0",

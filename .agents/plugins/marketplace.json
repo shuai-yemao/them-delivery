@@ -1,9 +1,9 @@
 {
   "name": "them-devops",
-  "interface": { "displayName": "THEM Delivery" },
+  "interface": { "displayName": "THEM" },
   "plugins": [
     {
-      "name": "mcu-workbench-devops",
+      "name": "them-delivery",
       "source": { "source": "url", "url": "https://github.com/shuai-yemao/them-devops" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Developer Tools"

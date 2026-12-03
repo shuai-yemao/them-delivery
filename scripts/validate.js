@@ -9,7 +9,7 @@ const SKILL_MAP = JSON.parse(fs.readFileSync(path.join(pluginRoot, 'skill-map.js
 function validatePlugin() {
   const errors = [...validateManifests().errors];
   const skills = Array.isArray(SKILL_MAP.skills) ? SKILL_MAP.skills : [];
-  if (SKILL_MAP.plugin !== 'mcu-workbench-devops') errors.push('skill-map.json: plugin ID mismatch');
+  if (SKILL_MAP.plugin !== 'them-delivery') errors.push('skill-map.json: plugin ID mismatch');
   if (skills.length !== 30) errors.push(`expected 30 registered Skills, found ${skills.length}`);
   const ids = new Set();
   for (const skill of skills) {
