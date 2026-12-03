@@ -61,6 +61,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 - 建立独立仓库 `shuai-yemao/them-devops`，保留插件内部 ID 和 Skill ID。
 - 增加本地 README、MIT 许可证、单插件 host manifests、Skill map、validators 和测试入口。
 - validator 改读本地 Skill map；不再依赖根 catalog 或全局注册器。
+- 增补 `tools-git` 的注册、引用闭包和安全/生命周期交接契约回归测试。
 
 ## 许可
 
