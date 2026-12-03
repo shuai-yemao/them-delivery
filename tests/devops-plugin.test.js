@@ -17,7 +17,9 @@ describe('DevOps plugin package contract', () => {
     expect(plugin.sourceSkills).toEqual([
       'tools-build', 'tools-linker', 'tools-flash', 'tools-git', 'tools-release',
       'build-cmake', 'build-iar', 'build-idf', 'build-keil', 'build-makefile', 'build-platformio',
-      'flash-idf', 'flash-jlink', 'flash-keil', 'flash-openocd', 'flash-platformio', 'embedded-build-flash-debug'
+      'flash-idf', 'flash-jlink', 'flash-keil', 'flash-openocd', 'flash-platformio', 'embedded-build-flash-debug',
+      'tools-debug', 'tools-observability', 'debug-gdb-openocd', 'debug-jlink', 'debug-platformio',
+      'logic-analyzer', 'rtos-debug', 'serial-monitor', 'serial-shell', 'can-debug', 'modbus-debug', 'visa-debug'
     ]);
   });
 
@@ -31,11 +33,11 @@ describe('DevOps plugin package contract', () => {
   });
 
   test('provides a passing standalone plugin validator', () => {
-    expect(validatePlugin()).toMatchObject({ valid: true, skillCount: 17 });
+    expect(validatePlugin()).toMatchObject({ valid: true, skillCount: 29 });
   });
 
   test('registers local paths without monorepo catalog dependencies', () => {
-    expect(skillMap.skills).toHaveLength(17);
+    expect(skillMap.skills).toHaveLength(29);
     expect(skillMap.skills.every(({ path }) => path.startsWith('skills/'))).toBe(true);
     expect(skillMap.skills.map(({ id }) => id)).toEqual(plugin.sourceSkills);
     expect(require('fs').readFileSync(require('path').join(__dirname, '..', 'scripts', 'validate.js'), 'utf8'))

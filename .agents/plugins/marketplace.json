@@ -1,6 +1,6 @@
 {
   "name": "them-devops",
-  "interface": { "displayName": "THEM DevOps" },
+  "interface": { "displayName": "THEM Embedded Delivery" },
   "plugins": [
     {
       "name": "mcu-workbench-devops",
