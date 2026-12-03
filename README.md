@@ -55,6 +55,8 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 
 ## 更新记录
 
+- 2026-12-03：迁入 Flash Algorithm Profile 安全测试与本地 validator，移除对原仓库脚本/测试路径的依赖。
+
 ### 1.0.0 — 2026-12-02
 
 - 从冻结源提交 `98cbc31ce23fafe41393599cd817d0e37d325d19` 提取插件 Git 历史，保留原有两个插件提交。
