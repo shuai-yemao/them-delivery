@@ -268,3 +268,16 @@ Review tasks list findings with file references first, then build/flash/debug co
 ## Resources
 
 - `references/templates.md`: build/flash/debug command templates for CMake, Make, Keil, IAR, PlatformIO, west, ESP-IDF, OpenOCD, STM32_Programmer_CLI, J-Link, pyOCD, serial/DFU, and GDB server/client patterns.
+## THEM Delivery 五阶段交接扩展（2026-12-03）
+
+本节扩展现有构建、烧录、调试入口规则，不改动上文的快速运行、脚本生成或硬件参数确认流程。用户明确要求端到端闭环时，按“构建 → 烧录 → 观察 → 调试 → 发布”逐阶段处理；用户只要求其中一步时仅执行该步。未获得执行授权或输入证据不足时，停止该阶段并记录原因，不能将后续阶段标为成功。
+
+| 阶段 | 调用与输入 | 完成证据 | 不满足条件时 |
+|---|---|---|---|
+| 构建 | 按工程类型选择 `tools-build` 或对应 `build-*`；记录配置与命令 | 退出状态、固件和符号文件路径、产物哈希 | 构建失败时停止依赖此产物的烧录与调试 |
+| 烧录 | 传递已确认的固件、MCU、探针、地址与复位条件给 `tools-flash` 或对应 `flash-*` | 目标、实际命令、结果和验证日志 | 缺少参数或用户执行授权时停止，不猜测硬件配置 |
+| 观察 | 按症状选择 `tools-observability`、`serial-monitor`、`logic-analyzer`、`can-debug`、`modbus-debug` 或 `visa-debug` | 通道、采样条件、时间范围和日志位置 | 通道不可用时标记未执行；连接成功不等于产品行为通过 |
+| 调试 | 将相同固件符号和观察证据交给 `tools-debug` 或对应调试 Skill | 目标现场、调用栈/任务状态和诊断结论 | 缺少探针、符号或附着授权时停止 |
+| 发布 | 仅在明确发布请求下调用 `tools-release`，使用已验证的产物、版本与回滚条件 | 包、版本、校验及发布验证记录 | 缺少验证或授权时保持待发布，不推断为完成 |
+
+每阶段按 Workflow 项目文档格式交接：项目绝对路径、配置、阶段、Skill ID、命令、输入/输出产物及哈希、结果状态、日志与证据路径、失败/跳过原因、下一阶段建议。阶段状态只能为已完成、失败、已跳过或待确认；必须记录实际命令与未执行动作。发布、Git 写入和硬件控制仍遵守相应 Skill 及用户明确指令。

@@ -117,6 +117,10 @@
     {
       "id": "visa-debug",
       "path": "skills/visa-debug"
+    },
+    {
+      "id": "embed-ai-tool",
+      "path": "skills/embed-ai-tool"
     }
   ]
 }

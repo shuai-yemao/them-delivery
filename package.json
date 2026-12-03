@@ -11,7 +11,7 @@
     "validate:flash-algorithm": "node scripts/validate-flash-algorithm-profile.js --profile skills/tools-flash/references/capabilities/tool-flash-algorithm/profiles/w25q64-ui-3m-stm32f411-pb12-15.json",
     "sync:skills": "node scripts/sync-skills.js"
   },
-  "description": "THEM Embedded Delivery: build, flash, observe, debug and release Skills.",
+  "description": "THEM Delivery: build, flash, observe, debug and release Skills.",
   "author": "TNSH",
   "repository": { "type": "git", "url": "https://github.com/shuai-yemao/them-devops.git" },
   "devDependencies": { "jest": "^29.0.0" },

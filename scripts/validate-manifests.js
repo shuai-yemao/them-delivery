@@ -18,13 +18,13 @@ function validateManifests() {
     if (manifest.name && manifest.name !== descriptor.id) errors.push(`${name} name differs`);
     if (manifest.version !== descriptor.version) errors.push(`${name} version differs`);
   }
-  if (codexMarketplace.interface?.displayName !== 'THEM DevOps') errors.push('Codex marketplace display name mismatch');
+  if (codexMarketplace.interface?.displayName !== 'THEM Delivery') errors.push('Codex marketplace display name mismatch');
   if (!Array.isArray(codexMarketplace.plugins) || codexMarketplace.plugins.length !== 1
     || codexMarketplace.plugins[0]?.name !== descriptor.id) errors.push('Codex marketplace must register only this plugin');
   if (!Array.isArray(cursorMarketplace.plugins) || cursorMarketplace.plugins.length !== 1
     || cursorMarketplace.plugins[0]?.name !== descriptor.id) errors.push('Cursor marketplace must register only this plugin');
   else if (cursorMarketplace.plugins[0].source !== '.'
-    || !cursorMarketplace.plugins[0].description?.startsWith('THEM DevOps')) errors.push('Cursor marketplace metadata mismatch');
+    || !cursorMarketplace.plugins[0].description?.startsWith('THEM Delivery')) errors.push('Cursor marketplace metadata mismatch');
   if (packageMetadata.name !== descriptor.id || packageMetadata.version !== descriptor.version) {
     errors.push('package metadata identity differs');
   }
@@ -40,7 +40,7 @@ if (require.main === module) {
   if (!result.valid) {
     console.error(result.errors.join('\n'));
     process.exitCode = 1;
-  } else console.log('THEM DevOps manifests validated: package, plugin, Codex, Cursor');
+  } else console.log('THEM Delivery manifests validated: package, plugin, Codex, Cursor');
 }
 
 module.exports = { validateManifests };

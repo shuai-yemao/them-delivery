@@ -8,7 +8,7 @@ const sourceSkills = [
   'build-cmake', 'build-iar', 'build-idf', 'build-keil', 'build-makefile', 'build-platformio',
   'flash-idf', 'flash-jlink', 'flash-keil', 'flash-openocd', 'flash-platformio', 'embedded-build-flash-debug',
   'tools-debug', 'tools-observability', 'debug-gdb-openocd', 'debug-jlink', 'debug-platformio',
-  'logic-analyzer', 'rtos-debug', 'serial-monitor', 'serial-shell', 'can-debug', 'modbus-debug', 'visa-debug'
+  'logic-analyzer', 'rtos-debug', 'serial-monitor', 'serial-shell', 'can-debug', 'modbus-debug', 'visa-debug', 'embed-ai-tool'
 ];
 
 function createDevopsPlugin() {

@@ -1,6 +1,6 @@
 {
   "name": "mcu-workbench-devops",
   "version": "1.0.0",
-  "description": "THEM Embedded Delivery：嵌入式构建、烧录、运行时观测、调试与发布闭环。",
+  "description": "THEM Delivery：嵌入式构建、烧录、运行时观测、调试与发布闭环。",
   "skills": "./skills/"
 }

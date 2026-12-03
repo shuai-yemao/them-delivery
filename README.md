@@ -1,8 +1,8 @@
-# THEM DevOps
+# THEM Delivery
 
-THEM 是 **TNSH's Embedded** 的缩写。THEM DevOps 为嵌入式工程提供构建、链接、烧录、Git 与发布 Skills。
+THEM 是 **TNSH's Embedded** 的缩写。THEM Delivery 为嵌入式工程提供构建、烧录、运行观测、调试与发布闭环。
 
-此仓库从 MCU Workbench 的 `mcu-workbench-devops` 插件拆分，保留原 plugin ID 与 17 个 Skill ID。插件携带本地 Skill map、契约校验 helper 和链接校验 helper；校验器只读取本仓，不依赖原仓库 catalog。
+此仓库从 MCU Workbench 的 `mcu-workbench-devops` 插件拆分，整合 DevOps、Observability 与 `embed-ai-tool`，共 30 个 Skill ID。插件携带本地 Skill map、契约校验 helper 和链接校验 helper；校验器只读取本仓，不依赖原仓库 catalog。
 
 ## 使用
 
@@ -22,7 +22,7 @@ codex plugin marketplace add shuai-yemao/them-devops
 git clone https://github.com/shuai-yemao/them-devops.git ~/.cursor/plugins/local/them-devops
 ```
 
-如目录已存在，进入仓库运行 `git pull` 更新，然后在 Cursor 执行 **Developer: Reload Window**。Cursor manifest 按协议保留小写 kebab-case 插件 ID；marketplace 描述和此 README 使用 THEM DevOps 品牌名。
+如目录已存在，进入仓库运行 `git pull` 更新，然后在 Cursor 执行 **Developer: Reload Window**。Cursor manifest 按协议保留小写 kebab-case 插件 ID；marketplace 描述和此 README 使用 THEM Delivery 品牌名。
 
 ### 本地验证
 
@@ -48,7 +48,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 
 ## 功能
 
-- 17 个构建、链接、烧录、Git 和发布 Skills，含 CMake、IAR、ESP-IDF、Keil、Makefile、PlatformIO 与调试器流程。
+- 30 个构建、烧录、观测、调试、Git 和发布 Skills，含 CMake、IAR、ESP-IDF、Keil、Makefile、PlatformIO 与调试器流程。
 - Codex 与 Cursor 单插件 manifests、插件 descriptor 与本地 Skill map 校验。
 - Markdown 相对链接闭包检查。
 - 可选项目 Skill 投影同步器要求显式目标项目路径，写入带源/hash marker，并对用户修改和未知文件拒绝覆盖。
@@ -68,3 +68,7 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 ## 许可
 
 本仓库采用 [MIT License](LICENSE)。
+
+## 闭环入口与迁移
+
+`embed-ai-tool` 负责安装引导和模糊请求路由，`embedded-build-flash-debug` 负责构建、烧录、调试入口及观察、发布阶段交接。合并插件包含原 DevOps 17 个、Observability 12 个和总控 1 个，共 30 个 Skills。原 Observability 用户更新为 `mcu-workbench-devops`，原 Skill ID 保留。阶段证据采用 Workflow 项目文档格式。
