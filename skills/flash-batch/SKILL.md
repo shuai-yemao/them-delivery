@@ -34,4 +34,4 @@ description: 规划或执行多台设备的批量/量产烧录，管理设备队
 - 汇总总数和成功/失败/跳过数，附逐台标识、固件哈希、校验与日志位置；整批通过要求每台均有校验记录。
 
 ## 交接关系
-- 单台操作交给对应 `flash-*` Skill；准备由 `flash-preflight` 完成；量产追踪交给 `tools-release`。
+- 单台操作交给对应 `flash-*` Skill；准备由 `flash-preflight` 完成；量产追踪与灰度部署计划交给 `release-ota-deployment`。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "OTA 架构设计"
+  short_description: "设计下载、校验、切换、确认和回滚状态机。"
+  default_prompt: "使用 release-ota-architecture skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"

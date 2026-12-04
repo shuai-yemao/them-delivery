@@ -1,0 +1,4 @@
+interface:
+  display_name: "变更审阅与提交"
+  short_description: "审阅差异、精确选择暂存范围并准备提交。"
+  default_prompt: "使用 git-change-commit skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"

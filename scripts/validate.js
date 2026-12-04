@@ -10,7 +10,7 @@ function validatePlugin() {
   const errors = [...validateManifests().errors];
   const skills = Array.isArray(SKILL_MAP.skills) ? SKILL_MAP.skills : [];
   if (SKILL_MAP.plugin !== 'them-delivery') errors.push('skill-map.json: plugin ID mismatch');
-  if (skills.length !== 35) errors.push(`expected 35 registered Skills, found ${skills.length}`);
+  if (skills.length !== 47) errors.push(`expected 47 registered Skills, found ${skills.length}`);
   const ids = new Set();
   for (const skill of skills) {
     if (!skill || typeof skill.id !== 'string' || ids.has(skill.id)) {

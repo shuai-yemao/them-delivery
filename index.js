@@ -4,7 +4,9 @@ const { validateDescriptor } = require('./lib/contracts');
 const descriptor = require('./descriptor.json');
 
 const sourceSkills = [
-  'tools-linker', 'tools-git', 'tools-release',
+  'git-repository-audit', 'git-branch-worktree', 'git-change-commit', 'git-integration', 'git-remote-sync', 'git-tags', 'git-recovery',
+  'linker-layout-analysis', 'linker-script-authoring', 'linker-error-diagnosis',
+  'release-ota-package', 'release-version-management', 'release-ota-architecture', 'release-ota-deployment', 'release-ota-recovery',
   'build-preflight', 'build-failure-diagnosis',
   'build-cmake', 'build-iar', 'build-idf', 'build-keil', 'build-makefile', 'build-platformio',
   'flash-preflight', 'flash-batch', 'flash-algorithm',

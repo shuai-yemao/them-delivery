@@ -1,0 +1,4 @@
+interface:
+  display_name: "链接错误诊断"
+  short_description: "分析链接日志及 map 线索，定位溢出、符号及段冲突。"
+  default_prompt: "使用 linker-error-diagnosis skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"

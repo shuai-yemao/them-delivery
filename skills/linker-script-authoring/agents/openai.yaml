@@ -1,0 +1,4 @@
+interface:
+  display_name: "链接脚本编写"
+  short_description: "依据明确约束设计或修改 GCC .ld、Keil .sct、IAR .icf。"
+  default_prompt: "使用 linker-script-authoring skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"

@@ -3,16 +3,64 @@
   "plugin": "them-delivery",
   "skills": [
     {
-      "id": "tools-linker",
-      "path": "skills/tools-linker"
+      "id": "git-repository-audit",
+      "path": "skills/git-repository-audit"
     },
     {
-      "id": "tools-git",
-      "path": "skills/tools-git"
+      "id": "git-branch-worktree",
+      "path": "skills/git-branch-worktree"
     },
     {
-      "id": "tools-release",
-      "path": "skills/tools-release"
+      "id": "git-change-commit",
+      "path": "skills/git-change-commit"
+    },
+    {
+      "id": "git-integration",
+      "path": "skills/git-integration"
+    },
+    {
+      "id": "git-remote-sync",
+      "path": "skills/git-remote-sync"
+    },
+    {
+      "id": "git-tags",
+      "path": "skills/git-tags"
+    },
+    {
+      "id": "git-recovery",
+      "path": "skills/git-recovery"
+    },
+    {
+      "id": "linker-layout-analysis",
+      "path": "skills/linker-layout-analysis"
+    },
+    {
+      "id": "linker-script-authoring",
+      "path": "skills/linker-script-authoring"
+    },
+    {
+      "id": "linker-error-diagnosis",
+      "path": "skills/linker-error-diagnosis"
+    },
+    {
+      "id": "release-ota-package",
+      "path": "skills/release-ota-package"
+    },
+    {
+      "id": "release-version-management",
+      "path": "skills/release-version-management"
+    },
+    {
+      "id": "release-ota-architecture",
+      "path": "skills/release-ota-architecture"
+    },
+    {
+      "id": "release-ota-deployment",
+      "path": "skills/release-ota-deployment"
+    },
+    {
+      "id": "release-ota-recovery",
+      "path": "skills/release-ota-recovery"
     },
     {
       "id": "build-preflight",
