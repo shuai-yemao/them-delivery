@@ -26,7 +26,7 @@ describe('THEM DevOps tools-git contract', () => {
   test('preserves safety, lifecycle, and handoff requirements', () => {
     const files = ['SKILL.md', 'references/git-safety-contract.md', 'references/git-lifecycle-workflow.md', 'references/git-embedded-handoff.md'];
     const content = files.map((file) => fs.readFileSync(path.join(SKILL_ROOT, file), 'utf8')).join('\n');
-    for (const term of ['git add -A', '逐项确认', '未执行的高风险操作', '验证待补', 'tools-quality', 'tools-build', 'tools-release']) {
+    for (const term of ['git add -A', '逐项确认', '未执行的高风险操作', '验证待补', 'tools-quality', 'build-preflight', 'tools-release']) {
       expect(content).toContain(term);
     }
     expect(content).toContain('本地里程碑提交；预授权');

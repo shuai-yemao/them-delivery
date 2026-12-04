@@ -17,7 +17,7 @@ describe('THEM DevOps local Skill registration', () => {
 
   test('keeps legacy build and flash Skill IDs directly addressable', () => {
     expect(skillMap.skills.map(({ id }) => id)).toEqual(expect.arrayContaining([
-      'build-cmake', 'flash-jlink', 'embedded-build-flash-debug', 'tools-observability', 'tools-debug', 'can-debug'
+      'build-cmake', 'flash-jlink', 'embedded-build-flash-debug', 'runtime-log-integrity', 'debug-triage', 'can-debug'
     ]));
   });
 });

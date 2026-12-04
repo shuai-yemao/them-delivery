@@ -1,0 +1,4 @@
+interface:
+  display_name: "调试证据诊断"
+  short_description: "整理崩溃现场证据并核对符号文件。"
+  default_prompt: "使用 debug-evidence-diagnosis 检查调试证据清单和固件符号匹配情况，区分观察结论与待验证假设。"

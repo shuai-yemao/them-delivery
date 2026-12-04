@@ -1,0 +1,4 @@
+interface:
+  display_name: "批量烧录规划"
+  short_description: "校验批量烧录清单并生成逐台计划。"
+  default_prompt: "使用 flash-batch 校验设备清单，生成逐台烧录计划并标明不可执行的条目；不要启动硬件写入。"

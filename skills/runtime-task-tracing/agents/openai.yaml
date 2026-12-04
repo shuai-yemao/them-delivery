@@ -1,0 +1,4 @@
+interface:
+  display_name: "任务与中断追踪"
+  short_description: "汇总 RTOS 任务和中断事件时间线。"
+  default_prompt: "使用 runtime-task-tracing 分析 CSV 事件追踪，汇总任务运行区间、中断事件和调度时间线。"

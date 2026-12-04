@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { validateProfile } = require('../scripts/validate-flash-algorithm-profile');
 
-const profilePath = path.join(__dirname, '..', 'skills', 'tools-flash', 'references',
+const profilePath = path.join(__dirname, '..', 'skills', 'flash-algorithm', 'references',
   'capabilities', 'tool-flash-algorithm', 'profiles', 'w25q64-ui-3m-stm32f411-pb12-15.json');
 
 describe('W25Q64 UI download-algorithm profile', () => {

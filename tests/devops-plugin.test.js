@@ -15,10 +15,13 @@ describe('DevOps plugin package contract', () => {
     expect(validateDescriptor(plugin.descriptor).valid).toBe(true);
     expect(plugin.descriptor.id).toBe('them-delivery');
     expect(plugin.sourceSkills).toEqual([
-      'tools-build', 'tools-linker', 'tools-flash', 'tools-git', 'tools-release',
+      'tools-linker', 'tools-git', 'tools-release',
+      'build-preflight', 'build-failure-diagnosis',
       'build-cmake', 'build-iar', 'build-idf', 'build-keil', 'build-makefile', 'build-platformio',
+      'flash-preflight', 'flash-batch', 'flash-algorithm',
       'flash-idf', 'flash-jlink', 'flash-keil', 'flash-openocd', 'flash-platformio', 'embedded-build-flash-debug',
-      'tools-debug', 'tools-observability', 'debug-gdb-openocd', 'debug-jlink', 'debug-platformio',
+      'debug-triage', 'debug-evidence-diagnosis', 'runtime-log-integrity', 'runtime-task-tracing',
+      'debug-gdb-openocd', 'debug-jlink', 'debug-platformio',
       'logic-analyzer', 'rtos-debug', 'serial-monitor', 'serial-shell', 'can-debug', 'modbus-debug', 'visa-debug', 'embed-ai-tool'
     ]);
   });
@@ -33,11 +36,11 @@ describe('DevOps plugin package contract', () => {
   });
 
   test('provides a passing standalone plugin validator', () => {
-    expect(validatePlugin()).toMatchObject({ valid: true, skillCount: 30 });
+    expect(validatePlugin()).toMatchObject({ valid: true, skillCount: 35 });
   });
 
   test('registers local paths without monorepo catalog dependencies', () => {
-    expect(skillMap.skills).toHaveLength(30);
+    expect(skillMap.skills).toHaveLength(35);
     expect(skillMap.skills.every(({ path }) => path.startsWith('skills/'))).toBe(true);
     expect(skillMap.skills.map(({ id }) => id)).toEqual(plugin.sourceSkills);
     expect(require('fs').readFileSync(require('path').join(__dirname, '..', 'scripts', 'validate.js'), 'utf8'))

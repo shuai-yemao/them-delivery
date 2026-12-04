@@ -3,16 +3,8 @@
   "plugin": "them-delivery",
   "skills": [
     {
-      "id": "tools-build",
-      "path": "skills/tools-build"
-    },
-    {
       "id": "tools-linker",
       "path": "skills/tools-linker"
-    },
-    {
-      "id": "tools-flash",
-      "path": "skills/tools-flash"
     },
     {
       "id": "tools-git",
@@ -21,6 +13,14 @@
     {
       "id": "tools-release",
       "path": "skills/tools-release"
+    },
+    {
+      "id": "build-preflight",
+      "path": "skills/build-preflight"
+    },
+    {
+      "id": "build-failure-diagnosis",
+      "path": "skills/build-failure-diagnosis"
     },
     {
       "id": "build-cmake",
@@ -47,6 +47,18 @@
       "path": "skills/build-platformio"
     },
     {
+      "id": "flash-preflight",
+      "path": "skills/flash-preflight"
+    },
+    {
+      "id": "flash-batch",
+      "path": "skills/flash-batch"
+    },
+    {
+      "id": "flash-algorithm",
+      "path": "skills/flash-algorithm"
+    },
+    {
       "id": "flash-idf",
       "path": "skills/flash-idf"
     },
@@ -71,12 +83,20 @@
       "path": "skills/embedded-build-flash-debug"
     },
     {
-      "id": "tools-debug",
-      "path": "skills/tools-debug"
+      "id": "debug-triage",
+      "path": "skills/debug-triage"
     },
     {
-      "id": "tools-observability",
-      "path": "skills/tools-observability"
+      "id": "debug-evidence-diagnosis",
+      "path": "skills/debug-evidence-diagnosis"
+    },
+    {
+      "id": "runtime-log-integrity",
+      "path": "skills/runtime-log-integrity"
+    },
+    {
+      "id": "runtime-task-tracing",
+      "path": "skills/runtime-task-tracing"
     },
     {
       "id": "debug-gdb-openocd",

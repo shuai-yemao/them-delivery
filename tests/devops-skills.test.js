@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const pluginSkillsRoot = path.join(__dirname, '..', 'skills');
-const canonicalSkills = ['tools-build', 'tools-linker', 'tools-flash', 'tools-git', 'tools-release'];
+const canonicalSkills = ['tools-linker', 'tools-git', 'tools-release'];
 
 describe('DevOps canonical Skill source inventory', () => {
   test.each(canonicalSkills)('%s has a canonical plugin-owned SKILL.md', (skillId) => {

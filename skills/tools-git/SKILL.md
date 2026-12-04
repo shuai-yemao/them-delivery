@@ -9,7 +9,7 @@ description: 负责嵌入式项目的 Git 仓库识别、分支、精准暂存�
 
 统一处理 Git 原生生命周期及其可审计证据：仓库状态、分支、worktree、精准暂存、提交、合并/变基、标签、远端同步、冲突和受控恢复。
 
-只处理 Git；不调用 GitHub、GitLab、Gitee 的 PR、Issue、CI 或发布 API，不替代 `tools-quality`、`tools-build`、`tools-release` 的实际验证，也不新增 Node CLI 或自动执行脚本。
+只处理 Git；不调用 GitHub、GitLab、Gitee 的 PR、Issue、CI 或发布 API，不替代 `tools-quality`、`build-preflight`/具体 `build-*`、`tools-release` 的实际验证，也不新增 Node CLI 或自动执行脚本。
 
 ## 开始前：先只读发现
 
@@ -44,7 +44,7 @@ description: 负责嵌入式项目的 Git 仓库识别、分支、精准暂存�
 - 逐条命令、退出状态和产生的提交/标签 ID
 
 ## 验证与交接
-- 已运行验证、验证待补，以及 tools-quality/tools-build/tools-release 建议
+- 已运行验证、验证待补，以及 tools-quality/build-* 与 tools-release 建议
 
 ## 未执行的高风险操作
 - 目标、影响、恢复路径和下一步确认项

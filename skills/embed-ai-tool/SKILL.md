@@ -304,10 +304,10 @@ python3 /tmp/embed-ai-tool/scripts/install.py /path/to/project --skills build-cm
 - 管理命令：`npx skills ls -g`（查看）、`npx skills update -g`（更新）、`npx skills remove -g`（移除）
 ## THEM Delivery 扩展（2026-12-03）
 
-本节只扩展上文。对本插件安装、分类和模糊指令路由，以当前 `skill-map.json` 的 30 个 Skill ID 为准。上文“全部 22 个”、旧的 `workflow` 分类及其示例仅记录历史安装方式；若与本节或当前 Skill map 冲突，以本节和当前 Skill map 为准。选择“全部安装”表示安装当前注册的全部 30 个 Skills，不包含其他插件的 Skills。
+本节只扩展上文。对本插件安装、分类和模糊指令路由，以当前 `skill-map.json` 的 35 个 Skill ID 为准。上文“全部 22 个”、旧的 `workflow` 分类及其示例仅记录历史安装方式；若与本节或当前 Skill map 冲突，以本节和当前 Skill map 为准。选择“全部安装”表示安装当前注册的全部 35 个 Skills，不包含其他插件的 Skills。
 
-安装引导先识别工程构建系统、固件格式、探针和可用观测通道，再给出推荐集、全部 30 个、按分类、自定义四种选项。按分类时使用：构建与链接、烧录、运行观测、调试、发布与 Git、总控入口；具体可选 ID 从当前 Skill map 读取，不能使用固定的旧数量。用户选定后才执行安装。项目验证类需求应提示使用 Verification 插件；需求到实施流程应提示使用 Workflow 插件。
+安装引导先识别工程构建系统、固件格式、探针和可用观测通道，再给出推荐集、全部 35 个、按分类、自定义四种选项。按分类时使用：构建前置与构建工具、烧录准备与工具、运行观测、故障诊断、发布与 Git、总控入口；具体可选 ID 从当前 Skill map 读取，不能使用固定的旧数量。用户选定后才执行安装。项目验证类需求应提示使用 Verification 插件；需求到实施流程应提示使用 Workflow 插件。
 
-模糊请求分派：构建或链接 → `tools-build`/`tools-linker`；烧录 → `tools-flash`；日志、串口、协议或仪器观察 → `tools-observability`；断点、崩溃或 RTOS 调试 → `tools-debug`；升级包或发布 → `tools-release`。需要连续处理构建、烧录、调试入口时交给 `embedded-build-flash-debug`，并按其扩展章节传递阶段证据。具体工具链或探针 Skill 由工程证据和用户已确认的硬件参数选择；证据不足时列出候选和缺口，不猜测目标板参数。
+模糊请求分派：构建准备/失败分析 → `build-preflight`/`build-failure-diagnosis`，具体构建 → 对应 `build-*`，链接 → `tools-linker`；烧录准备/批量/算法 → `flash-preflight`/`flash-batch`/`flash-algorithm`，具体烧录 → 对应 `flash-*`；日志完整性和任务时序 → `runtime-log-integrity`/`runtime-task-tracing`，采集 → `serial-monitor`、`logic-analyzer` 或对应协议 Skill；故障路径选择/证据分析 → `debug-triage`/`debug-evidence-diagnosis`，现场操作 → 对应 `debug-*`/`rtos-debug`；升级包或发布 → `tools-release`。需要连续处理构建、烧录、调试入口时交给 `embedded-build-flash-debug`，并按其扩展章节传递阶段证据。具体工具链或探针 Skill 由工程证据和用户已确认的硬件参数选择；证据不足时列出候选和缺口，不猜测目标板参数。
 
 闭环交接沿用 Workflow 项目文档格式：记录工程路径、配置、阶段、所用 Skill、命令或操作、输入/输出产物、日志位置、结果、失败/跳过原因与下一阶段建议。用户只提出单一动作时执行该动作，不自动启动后续烧录、调试或发布。发布仍需用户明确要求及相应验证证据。
