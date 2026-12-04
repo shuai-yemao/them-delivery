@@ -72,3 +72,9 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 ## 闭环入口与迁移
 
 `embed-ai-tool` 负责安装引导和模糊请求路由，`embedded-build-flash-debug` 负责构建、烧录、调试入口及观察、发布阶段交接。合并插件包含原 DevOps 17 个、Observability 12 个和总控 1 个，共 30 个 Skills。原 Observability 用户更新为 `them-delivery`，原 Skill ID 保留。阶段证据采用 Workflow 项目文档格式。
+
+## Core Skill commands
+
+Cursor: /use-delivery-tools-build, /use-delivery-tools-flash, /use-delivery-tools-debug, /use-delivery-embedded-build-flash-debug, /use-delivery-tools-release, /use-delivery-tools-git
+
+Codex: invoke $tools-build, $tools-flash, $tools-debug, $embedded-build-flash-debug, $tools-release, $tools-git
