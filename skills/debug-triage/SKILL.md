@@ -18,7 +18,7 @@ description: 根据嵌入式故障现象和现有证据，选择日志观测、�
 ## 执行步骤
 1. 摘要症状、触发条件、频率、影响和最近变更。
 2. 偶发/长稳/时序问题选择 `runtime-log-integrity`；可复现崩溃、死锁或变量现场选择具体 `debug-*`。
-3. 编码规则问题交给 `them-verification` 的 `tools-quality`；资源或行为验证交给其 `tools-verification`。
+3. 必要注释、公开 API Doxygen 与格式问题交给 Project Management `embedded-coding-standard`；Cppcheck/MISRA 等静态分析交给 Verification `static-analysis`；一般缺陷与风险审查交给 `embedded-bug-hunter`；Map/内存分析交给 `memory-analysis`；单元测试问题交给 `embedded-unit-test-generator`；目标行为按项目已有的构建、调试与观测流程收集证据。
 4. 记录路径理由、所需输入、风险、停止条件；断点影响时序时优先非侵入式观测。
 5. 只执行用户请求的诊断阶段，不把建议路径伪报为验证结果。
 
@@ -33,4 +33,4 @@ description: 根据嵌入式故障现象和现有证据，选择日志观测、�
 - 输出分流理由、证据缺口、建议顺序、下游 Skill 和停止条件；区分建议与已执行。
 
 ## 交接关系
-- 日志完整性分析交给 `runtime-log-integrity`；现场证据分析交给 `debug-evidence-diagnosis` 并由具体 `debug-*` 采集；质量/项目验证交给 `them-verification`。
+- 日志完整性分析交给 `runtime-log-integrity`；现场证据分析交给 `debug-evidence-diagnosis` 并由具体 `debug-*` 采集；注释/Doxygen/格式、静态分析和一般缺陷审查分别交给 Project Management `embedded-coding-standard`、Verification `static-analysis` 和 `embedded-bug-hunter`；Map/内存和单元测试分别交给 `memory-analysis` 与 `embedded-unit-test-generator`。

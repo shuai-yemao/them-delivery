@@ -34,4 +34,4 @@ description: 分析嵌入式工程配置、编译或链接失败，定位首个�
 - 给出失败分类、首个根因证据、复现命令、影响范围、修复建议和实际验证结果；未运行验证不得称修复通过。
 
 ## 交接关系
-- 工具链专属问题交给对应 `build-*` Skill；代码质量问题交给 `them-verification` 的 `tools-quality`。
+- 工具链专属问题交给对应 `build-*` Skill；必要注释、公开 API Doxygen 与格式问题交给 Project Management `embedded-coding-standard`；Cppcheck/MISRA 交给 Verification `static-analysis`；一般缺陷与风险交给 `embedded-bug-hunter`。

@@ -7,8 +7,11 @@ import re
 RULES = [
     ("runtime-log-integrity", re.compile(r"偶发|间歇|长稳|丢包|溢出|时序|断点.*不复现|intermittent|timing|overflow", re.I)),
     ("debug-evidence-diagnosis", re.compile(r"HardFault|fault|崩溃|死锁|栈溢出|调用栈|backtrace|core dump", re.I)),
-    ("them-verification:tools-quality", re.compile(r"静态分析|代码审查|格式|告警|cppcheck|clang-tidy|MISRA", re.I)),
-    ("them-verification:tools-verification", re.compile(r"RAM|ROM|Flash.*占用|map 文件|单元测试|fake|行为验证", re.I)),
+    ("them-project-management:embedded-coding-standard", re.compile(r"必要注释|注释规范|Doxygen|公开 API 文档|格式检查|clang-format|editorconfig", re.I)),
+    ("them-verification:static-analysis", re.compile(r"静态分析|cppcheck|clang-tidy|MISRA|GCC analyzer", re.I)),
+    ("them-verification:embedded-bug-hunter", re.compile(r"代码审查|缺陷审查|设计风险|隐藏缺陷|bug hunt", re.I)),
+    ("them-verification:memory-analysis", re.compile(r"RAM|ROM|Flash.*占用|map 文件|内存分析", re.I)),
+    ("them-verification:embedded-unit-test-generator", re.compile(r"单元测试|fake|mock|主机测试|模块测试", re.I)),
 ]
 
 

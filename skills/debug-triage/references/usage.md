@@ -31,8 +31,11 @@ python skills/debug-triage/scripts/triage_symptom.py `
 | --- | --- | --- |
 | 偶发、长稳失败、时序、断点后消失 | `runtime-log-integrity`，必要时 `runtime-task-tracing` | 时间戳、序号、丢包计数、事件追踪 |
 | 可复现崩溃、HardFault、死锁、栈异常 | `debug-evidence-diagnosis` + 对应 `debug-*`/`rtos-debug` | 匹配的 ELF/map、寄存器、调用栈、任务状态 |
-| 编码期规则和静态告警 | Verification 的 `tools-quality` | 规则、告警、受影响代码 |
-| RAM/ROM/栈占用或模块验证 | Verification 的 `tools-verification` | map、测试结果、板级行为证据 |
+| 必要注释、公开 API Doxygen、格式 | Project Management `embedded-coding-standard` | 本地规范、变更范围、配置与检查证据 |
+| Cppcheck、clang-tidy、MISRA | Verification `static-analysis` | 工具配置、告警、受影响代码 |
+| 一般缺陷与设计风险 | Verification `embedded-bug-hunter` | 代码范围、调用链、缺陷证据 |
+| RAM/ROM/栈占用或 Map 解析 | Verification 的 `memory-analysis` | 同一构建生成的 map/ELF、内存占用报告 |
+| 单元测试、Fake/Mock 或主机测试 | Verification 的 `embedded-unit-test-generator` | 测试用例、运行结果和未覆盖项 |
 
 ## 结果判读和交接
 
