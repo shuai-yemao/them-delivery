@@ -1,0 +1,4 @@
+interface:
+  display_name: "版本兼容管理"
+  short_description: "检查版本元数据、硬件兼容约束和升级/回退路径。"
+  default_prompt: "使用 release-version-management skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"

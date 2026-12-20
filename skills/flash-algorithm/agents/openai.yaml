@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flash 下载算法"
+  short_description: "审查外部 Flash 下载算法与安全窗口。"
+  default_prompt: "使用 flash-algorithm 检查算法 Profile 的几何、地址窗口和保护约束，并区分静态检查与实板验证。"

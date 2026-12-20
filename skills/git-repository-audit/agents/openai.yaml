@@ -1,0 +1,4 @@
+interface:
+  display_name: "仓库状态审计"
+  short_description: "识别仓库根、分支、worktree、工作区状态和子模块。"
+  default_prompt: "使用 git-repository-audit skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"
