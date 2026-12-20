@@ -1,6 +1,6 @@
 {
   "name": "them-delivery",
-  "interface": { "displayName": "THEM" },
+  "interface": { "displayName": "THEM Delivery" },
   "plugins": [
     {
       "name": "them-delivery",

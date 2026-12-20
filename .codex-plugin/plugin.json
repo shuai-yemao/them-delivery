@@ -1,6 +1,39 @@
 {
   "name": "them-delivery",
   "version": "1.1.1",
-  "description": "THEM Delivery：嵌入式构建、烧录、运行时观测、调试与发布闭环。",
-  "skills": "./skills/"
+  "description": "THEM Delivery 从构建日志定位失败原因，核对烧录和调试条件。",
+  "author": {
+    "name": "TNSH"
+  },
+  "homepage": "https://github.com/shuai-yemao/them-delivery#readme",
+  "repository": "https://github.com/shuai-yemao/them-delivery",
+  "license": "MIT",
+  "keywords": [
+    "THEM",
+    "delivery",
+    "embedded",
+    "嵌入式构建",
+    "烧录",
+    "调试"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "THEM Delivery",
+    "developerName": "TNSH",
+    "websiteURL": "https://github.com/shuai-yemao/them-delivery",
+    "category": "Developer Tools",
+    "screenshots": [
+      "./assets/previews/delivery.png"
+    ],
+    "shortDescription": "从构建日志定位失败原因，核对烧录和调试条件。",
+    "longDescription": "识别工程的构建工具、目标芯片和产物路径，从首条错误追到编译或链接环节。需要上板时，先核对探针、地址和镜像，再规划烧录、日志采集及故障恢复。可单独使用 Git 和 OTA 检查。",
+    "defaultPrompt": [
+      "只读检查当前工程，列出构建入口、工具链和缺少的环境配置。",
+      "从构建日志中找出第一条有效错误，区分编译与链接问题，给出复验命令。",
+      "对照链接脚本和镜像地址做烧录前检查，不连接设备、不写入。"
+    ],
+    "brandColor": "#DC384B",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  }
 }

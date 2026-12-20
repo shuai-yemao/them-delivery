@@ -16,7 +16,7 @@ REQUIRED_FILES = [
     "shared/platform-compatibility.md",
     "shared/references/tool-detection.md",
     "shared/references/acceptance-scenarios.md",
-    "templates/skill-template/SKILL.md",
+    "templates/skill-template/SKILL.md.example",
     "templates/skill-template/CHECKLIST.md",
     "templates/skill-template/SCENARIOS.md",
 ]
