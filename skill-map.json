@@ -1,23 +1,194 @@
 {
   "schemaVersion": 1,
-  "plugin": "mcu-workbench-devops",
+  "plugin": "them-delivery",
   "skills": [
-    { "id": "tools-build", "path": "skills/tools-build" },
-    { "id": "tools-linker", "path": "skills/tools-linker" },
-    { "id": "tools-flash", "path": "skills/tools-flash" },
-    { "id": "tools-git", "path": "skills/tools-git" },
-    { "id": "tools-release", "path": "skills/tools-release" },
-    { "id": "build-cmake", "path": "skills/build-cmake" },
-    { "id": "build-iar", "path": "skills/build-iar" },
-    { "id": "build-idf", "path": "skills/build-idf" },
-    { "id": "build-keil", "path": "skills/build-keil" },
-    { "id": "build-makefile", "path": "skills/build-makefile" },
-    { "id": "build-platformio", "path": "skills/build-platformio" },
-    { "id": "flash-idf", "path": "skills/flash-idf" },
-    { "id": "flash-jlink", "path": "skills/flash-jlink" },
-    { "id": "flash-keil", "path": "skills/flash-keil" },
-    { "id": "flash-openocd", "path": "skills/flash-openocd" },
-    { "id": "flash-platformio", "path": "skills/flash-platformio" },
-    { "id": "embedded-build-flash-debug", "path": "skills/embedded-build-flash-debug" }
+    {
+      "id": "git-repository-audit",
+      "path": "skills/git-repository-audit"
+    },
+    {
+      "id": "git-branch-worktree",
+      "path": "skills/git-branch-worktree"
+    },
+    {
+      "id": "git-change-commit",
+      "path": "skills/git-change-commit"
+    },
+    {
+      "id": "git-integration",
+      "path": "skills/git-integration"
+    },
+    {
+      "id": "git-remote-sync",
+      "path": "skills/git-remote-sync"
+    },
+    {
+      "id": "git-tags",
+      "path": "skills/git-tags"
+    },
+    {
+      "id": "git-recovery",
+      "path": "skills/git-recovery"
+    },
+    {
+      "id": "linker-layout-analysis",
+      "path": "skills/linker-layout-analysis"
+    },
+    {
+      "id": "linker-script-authoring",
+      "path": "skills/linker-script-authoring"
+    },
+    {
+      "id": "linker-error-diagnosis",
+      "path": "skills/linker-error-diagnosis"
+    },
+    {
+      "id": "release-ota-package",
+      "path": "skills/release-ota-package"
+    },
+    {
+      "id": "release-version-management",
+      "path": "skills/release-version-management"
+    },
+    {
+      "id": "release-ota-architecture",
+      "path": "skills/release-ota-architecture"
+    },
+    {
+      "id": "release-ota-deployment",
+      "path": "skills/release-ota-deployment"
+    },
+    {
+      "id": "release-ota-recovery",
+      "path": "skills/release-ota-recovery"
+    },
+    {
+      "id": "build-preflight",
+      "path": "skills/build-preflight"
+    },
+    {
+      "id": "build-failure-diagnosis",
+      "path": "skills/build-failure-diagnosis"
+    },
+    {
+      "id": "build-cmake",
+      "path": "skills/build-cmake"
+    },
+    {
+      "id": "build-iar",
+      "path": "skills/build-iar"
+    },
+    {
+      "id": "build-idf",
+      "path": "skills/build-idf"
+    },
+    {
+      "id": "build-keil",
+      "path": "skills/build-keil"
+    },
+    {
+      "id": "build-makefile",
+      "path": "skills/build-makefile"
+    },
+    {
+      "id": "build-platformio",
+      "path": "skills/build-platformio"
+    },
+    {
+      "id": "flash-preflight",
+      "path": "skills/flash-preflight"
+    },
+    {
+      "id": "flash-batch",
+      "path": "skills/flash-batch"
+    },
+    {
+      "id": "flash-algorithm",
+      "path": "skills/flash-algorithm"
+    },
+    {
+      "id": "flash-idf",
+      "path": "skills/flash-idf"
+    },
+    {
+      "id": "flash-jlink",
+      "path": "skills/flash-jlink"
+    },
+    {
+      "id": "flash-keil",
+      "path": "skills/flash-keil"
+    },
+    {
+      "id": "flash-openocd",
+      "path": "skills/flash-openocd"
+    },
+    {
+      "id": "flash-platformio",
+      "path": "skills/flash-platformio"
+    },
+    {
+      "id": "embedded-build-flash-debug",
+      "path": "skills/embedded-build-flash-debug"
+    },
+    {
+      "id": "debug-triage",
+      "path": "skills/debug-triage"
+    },
+    {
+      "id": "debug-evidence-diagnosis",
+      "path": "skills/debug-evidence-diagnosis"
+    },
+    {
+      "id": "runtime-log-integrity",
+      "path": "skills/runtime-log-integrity"
+    },
+    {
+      "id": "runtime-task-tracing",
+      "path": "skills/runtime-task-tracing"
+    },
+    {
+      "id": "debug-gdb-openocd",
+      "path": "skills/debug-gdb-openocd"
+    },
+    {
+      "id": "debug-jlink",
+      "path": "skills/debug-jlink"
+    },
+    {
+      "id": "debug-platformio",
+      "path": "skills/debug-platformio"
+    },
+    {
+      "id": "logic-analyzer",
+      "path": "skills/logic-analyzer"
+    },
+    {
+      "id": "rtos-debug",
+      "path": "skills/rtos-debug"
+    },
+    {
+      "id": "serial-monitor",
+      "path": "skills/serial-monitor"
+    },
+    {
+      "id": "serial-shell",
+      "path": "skills/serial-shell"
+    },
+    {
+      "id": "can-debug",
+      "path": "skills/can-debug"
+    },
+    {
+      "id": "modbus-debug",
+      "path": "skills/modbus-debug"
+    },
+    {
+      "id": "visa-debug",
+      "path": "skills/visa-debug"
+    },
+    {
+      "id": "embed-ai-tool",
+      "path": "skills/embed-ai-tool"
+    }
   ]
 }

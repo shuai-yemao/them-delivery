@@ -1,0 +1,4 @@
+interface:
+  display_name: "OTA 包生成"
+  short_description: "从已验证固件生成或检查完整、差分及分片升级包。"
+  default_prompt: "使用 release-ota-package skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"

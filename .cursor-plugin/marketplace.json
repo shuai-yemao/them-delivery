@@ -1,15 +1,15 @@
 {
-  "name": "them-devops",
+  "name": "them-delivery",
   "owner": { "name": "TNSH" },
-  "metadata": { "description": "THEM DevOps — embedded build, flash, Git and release Skills." },
+  "metadata": { "description": "THEM Delivery — embedded build, flash, observation, debug and release Skills." },
   "plugins": [
     {
-      "name": "mcu-workbench-devops",
+      "name": "them-delivery",
       "source": ".",
-      "description": "THEM DevOps: embedded build, linker, flashing, Git and release Skills.",
-      "version": "1.0.0",
+      "description": "THEM Delivery: embedded build, flash, runtime observation, debug and release lifecycle.",
+      "version": "1.1.0",
       "author": { "name": "TNSH" },
-      "repository": "https://github.com/shuai-yemao/them-devops",
+      "repository": "https://github.com/shuai-yemao/them-delivery",
       "license": "MIT",
       "category": "Developer Tools"
     }

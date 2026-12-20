@@ -1,0 +1,4 @@
+interface:
+  display_name: "失败恢复验收"
+  short_description: "定义回滚路径并检查 OTA 故障恢复测试覆盖。"
+  default_prompt: "使用 release-ota-recovery skill 处理单一职责任务，读取工程约束，运行配套检查脚本并报告证据。"

@@ -5,24 +5,43 @@ const fs = require('fs');
 const path = require('path');
 
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
-const SOURCE_ID = 'https://github.com/shuai-yemao/them-devops';
+const SOURCE_ID = 'https://github.com/shuai-yemao/them-delivery';
 const SKILL_MAPPINGS = [
-  { id: 'tools-build', projection: 'tools/tools-build' },
-  { id: 'tools-linker', projection: 'tools/tools-linker' },
-  { id: 'tools-flash', projection: 'tools/tools-flash' },
-  { id: 'tools-git', projection: 'tools/tools-git' },
-  { id: 'tools-release', projection: 'tools/tools-release' },
+  { id: 'git-repository-audit', projection: 'git-repository-audit' },
+  { id: 'git-branch-worktree', projection: 'git-branch-worktree' },
+  { id: 'git-change-commit', projection: 'git-change-commit' },
+  { id: 'git-integration', projection: 'git-integration' },
+  { id: 'git-remote-sync', projection: 'git-remote-sync' },
+  { id: 'git-tags', projection: 'git-tags' },
+  { id: 'git-recovery', projection: 'git-recovery' },
+  { id: 'linker-layout-analysis', projection: 'linker-layout-analysis' },
+  { id: 'linker-script-authoring', projection: 'linker-script-authoring' },
+  { id: 'linker-error-diagnosis', projection: 'linker-error-diagnosis' },
+  { id: 'release-ota-package', projection: 'release-ota-package' },
+  { id: 'release-version-management', projection: 'release-version-management' },
+  { id: 'release-ota-architecture', projection: 'release-ota-architecture' },
+  { id: 'release-ota-deployment', projection: 'release-ota-deployment' },
+  { id: 'release-ota-recovery', projection: 'release-ota-recovery' },
+  { id: 'build-preflight', projection: 'build-preflight' },
+  { id: 'build-failure-diagnosis', projection: 'build-failure-diagnosis' },
   { id: 'build-cmake', projection: 'build-cmake' },
   { id: 'build-iar', projection: 'build-iar' },
   { id: 'build-idf', projection: 'build-idf' },
   { id: 'build-keil', projection: 'build-keil' },
   { id: 'build-makefile', projection: 'build-makefile' },
   { id: 'build-platformio', projection: 'build-platformio' },
+  { id: 'flash-preflight', projection: 'flash-preflight' },
+  { id: 'flash-batch', projection: 'flash-batch' },
+  { id: 'flash-algorithm', projection: 'flash-algorithm' },
   { id: 'flash-idf', projection: 'flash-idf' },
   { id: 'flash-jlink', projection: 'flash-jlink' },
   { id: 'flash-keil', projection: 'flash-keil' },
   { id: 'flash-openocd', projection: 'flash-openocd' },
   { id: 'flash-platformio', projection: 'flash-platformio' },
+  { id: 'debug-triage', projection: 'debug-triage' },
+  { id: 'debug-evidence-diagnosis', projection: 'debug-evidence-diagnosis' },
+  { id: 'runtime-log-integrity', projection: 'runtime-log-integrity' },
+  { id: 'runtime-task-tracing', projection: 'runtime-task-tracing' },
   { id: 'embedded-build-flash-debug', projection: 'embedded-build-flash-debug' }
 ];
 

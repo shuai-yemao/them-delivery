@@ -1,0 +1,4 @@
+interface:
+  display_name: "烧录前检查"
+  short_description: "核对固件、芯片、探针和写入参数。"
+  default_prompt: "使用 flash-preflight 检查本次烧录的目标与固件参数，指出缺项和安全边界，不连接或写入硬件。"
