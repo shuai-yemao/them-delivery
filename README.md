@@ -1,6 +1,6 @@
 # THEM Delivery
 
-**当前版本 1.1.0** · [自动发布与恢复](docs/release.md)
+**当前版本 1.1.1** · [自动发布与恢复](docs/release.md)
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Delivery 为嵌入式工程提供构建、烧录、运行观测、调试与发布闭环。
 
