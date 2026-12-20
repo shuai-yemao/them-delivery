@@ -1,0 +1,4 @@
+interface:
+  display_name: "嵌入式工具选择"
+  short_description: "根据当前任务和工程证据选择构建、调试或交付工具。"
+  default_prompt: "使用 $embed-ai-tool 根据当前任务和工程证据选择构建、调试或交付工具，指出所需输入和待核实项。"
