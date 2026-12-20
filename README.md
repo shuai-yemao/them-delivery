@@ -1,24 +1,52 @@
 # THEM Delivery
 
-**当前版本 1.1.1** · [自动发布与恢复](docs/release.md)
+**当前版本 1.2.0** · [自动发布与恢复](docs/release.md)
+
+从构建日志定位失败原因，核对烧录和调试条件。
+
+[安装](docs/installation.md) · [快速上手](docs/getting-started.md) · [技能清单](docs/skills.md) · [迁移](docs/migration.md) · [排障](docs/troubleshooting.md) · [开发](docs/development.md) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)
+
+![功能示意 · 定位固件构建失败](assets/previews/delivery.png)
+
+识别工程的构建工具、目标芯片和产物路径，从首条错误追到编译或链接环节。需要上板时，先核对探针、地址和镜像，再规划烧录、日志采集及故障恢复。可单独使用 Git 和 OTA 检查。
+
+## 在 Codex 中安装
+
+首次添加正式市场，只需运行一次。已有旧版请先看[迁移表](docs/migration.md)。
+
+```sh
+codex plugin marketplace add shuai-yemao/them-delivery --ref main
+```
+
+在「插件 → 浏览目录」搜索 **THEM Delivery**，确认开发者 TNSH，选择「安装插件」。新建会话，选择该插件并试试下面的请求。
+
+> 只读检查当前工程，列出构建入口、工具链和缺少的环境配置。
+
+第一条有效错误、支持结论的日志行和一条复验命令。缺少工具链时只给检查计划。
+
+[查看 47 个技能及适用场景](docs/skills.md) · [更多示例](docs/getting-started.md)
+
+## 依赖与协作
+
+以下组合由你按任务选择，不会自动安装其他插件。
+
+| 任务 | 插件 | 能力依据 | 使用条件或缺少时的处理 |
+|---|---|---|---|
+| 定位固件构建失败 | 本插件可独立使用 | [build-preflight](skills/build-preflight/SKILL.md) | 实际构建需要对应工具链。连接设备还需要匹配的探针、驱动和明确授权。缺少这些条件时可以分析已有日志。 |
+| 解释测试失败 | [THEM Verification](https://github.com/shuai-yemao/them-verification#readme)（可选） | [embedded-unit-test-generator](https://github.com/shuai-yemao/them-verification/blob/main/skills/embedded-unit-test-generator/SKILL.md) | 提供测试命令与原始报告，编译成功不代表测试通过 |
+| 核实器件接线 | [THEM Hardware](https://github.com/shuai-yemao/them-hardware#readme)（可选） | [schematic-pinmap-analyzer](https://github.com/shuai-yemao/them-hardware/blob/main/skills/schematic-pinmap-analyzer/SKILL.md) | 提供目标板原理图，地址或接线未知时停止写入 |
+
+## 更新与常见问题
+
+**如何更新？** 在「插件 → 市场」找到 THEM Delivery，点击「升级」，新建会话核对版本和技能。
+
+**为何仍看到旧版？** 先核对市场是否固定在 develop，再检查是否选中了旧插件。参考[安装排障](docs/troubleshooting.md)。
 
 THEM 是 **TNSH's Embedded** 的缩写。THEM Delivery 为嵌入式工程提供构建、烧录、运行观测、调试与发布闭环。
 
 此仓库从 MCU Workbench 的 `them-delivery` 插件拆分，整合 DevOps、Observability 与 `embed-ai-tool`，共 47 个 Skill ID。原构建、烧录、调试和观测总入口及其目录已移除，职责由独立 Skills 承担；Git、链接脚本和 OTA 总入口也已拆成单一职责 Skills。下载算法指南和 Profile 已迁入 `flash-algorithm`。插件携带本地 Skill map、契约校验 helper 和链接校验 helper；校验器只读取本仓，不依赖原仓库 catalog。
 
-## 使用
-
-### Codex
-
-将此仓库作为单插件 marketplace source 加入 Codex：
-
-```sh
-codex plugin marketplace add shuai-yemao/them-delivery
-```
-
-随后在 Codex 的 Plugins 页面安装并识别显示名为 `THEM` 的插件。内部插件 ID 保持 `them-delivery`，便于沿用现有 Skill 注册与仓库身份。本仓 `.agents/plugins/marketplace.json` 只注册此插件。
-
-### Cursor 本地插件
+## Cursor 本地插件
 
 ```sh
 git clone https://github.com/shuai-yemao/them-delivery.git ~/.cursor/plugins/local/them-delivery
@@ -75,8 +103,8 @@ npm run sync:skills -- --project-root /absolute/path/to/firmware-project
 
 `embed-ai-tool` 负责安装引导和模糊请求路由，`embedded-build-flash-debug` 负责构建、烧录、调试与观察、发布阶段交接。原总入口已移除，Git 生命周期、链接脚本与 OTA 发布均由单一职责 Skills 承担。合并插件现有 47 个 Skills。阶段证据采用 Workflow 项目文档格式。
 
-## Core Skill commands
+## 常用命令
 
-Cursor: /use-delivery-embedded-build-flash-debug
+Cursor 命令 /use-delivery-embedded-build-flash-debug
 
-Codex: invoke $build-preflight, $build-failure-diagnosis, $flash-preflight, $flash-batch, $flash-algorithm, $debug-triage, $debug-evidence-diagnosis, $runtime-log-integrity, $runtime-task-tracing, $embedded-build-flash-debug, any focused git-*, linker-* or release-* Skill
+Codex 可直接调用 $build-preflight, $build-failure-diagnosis, $flash-preflight, $flash-batch, $flash-algorithm, $debug-triage, $debug-evidence-diagnosis, $runtime-log-integrity, $runtime-task-tracing, $embedded-build-flash-debug, any focused git-*, linker-* or release-* Skill

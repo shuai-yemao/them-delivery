@@ -1,0 +1,4 @@
+interface:
+  display_name: "串口命令交互"
+  short_description: "核对串口参数、命令边界和预期回显，先不发送命令。"
+  default_prompt: "使用 $serial-shell 核对串口参数、命令边界和预期回显，先不发送命令，指出所需输入和待核实项。"

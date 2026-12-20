@@ -1,4 +1,4 @@
 interface:
-  display_name: "Embedded Build Flash Debug"
-  short_description: "Create or repair build/flash/debug entry scripts for existing embedded firmware projects."
-  default_prompt: "Use $embedded-build-flash-debug to add build, flash, and debug entry scripts to my firmware project."
+  display_name: "构建与调试入口"
+  short_description: "为已有工程规划构建、烧录与调试入口脚本。"
+  default_prompt: "使用 $embedded-build-flash-debug 为已有工程规划构建、烧录与调试入口脚本，指出所需输入和待核实项。"
