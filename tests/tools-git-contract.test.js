@@ -28,7 +28,9 @@ describe('THEM DevOps focused Git contracts', () => {
       expect(contract).toContain('不得扩展到未列出的文件');
     }
     const handoff = fs.readFileSync(path.join(SKILL_ROOT, 'git-repository-audit', 'references', 'git-embedded-handoff.md'), 'utf8');
-    expect(handoff).toContain('tools-quality');
+    expect(handoff).toContain('embedded-coding-standard');
+    expect(handoff).toContain('static-analysis');
+    expect(handoff).not.toContain('tools-quality');
     expect(handoff).toContain('build-preflight');
   });
 });

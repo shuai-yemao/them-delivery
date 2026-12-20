@@ -31,7 +31,7 @@ python3 skills/git-change-commit/scripts/git_change_commit.py --help
 
 ## 安全边界
 
-所有暂存、提交、分支/worktree 变更、集成、远端同步、标签变更和恢复操作均遵循 references/git-safety-contract.md；禁止宽泛暂存和强制推送。
+所有暂存、提交、分支/worktree 变更、集成、远端同步、标签变更和恢复操作均遵循 references/git-safety-contract.md；执行前逐项确认授权范围和目标，禁止宽泛暂存和强制推送。
 
 ## 职责专项流程
 

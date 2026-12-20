@@ -1,5 +1,7 @@
 # THEM Delivery
 
+**当前版本 1.0.0** · [自动发布与恢复](docs/release.md)
+
 THEM 是 **TNSH's Embedded** 的缩写。THEM Delivery 为嵌入式工程提供构建、烧录、运行观测、调试与发布闭环。
 
 此仓库从 MCU Workbench 的 `them-delivery` 插件拆分，整合 DevOps、Observability 与 `embed-ai-tool`，共 47 个 Skill ID。原构建、烧录、调试和观测总入口及其目录已移除，职责由独立 Skills 承担；Git、链接脚本和 OTA 总入口也已拆成单一职责 Skills。下载算法指南和 Profile 已迁入 `flash-algorithm`。插件携带本地 Skill map、契约校验 helper 和链接校验 helper；校验器只读取本仓，不依赖原仓库 catalog。

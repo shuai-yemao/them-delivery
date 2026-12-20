@@ -13,7 +13,13 @@
   },
   "description": "THEM Delivery: build, flash, observe, debug and release Skills.",
   "author": "TNSH",
-  "repository": { "type": "git", "url": "https://github.com/shuai-yemao/them-delivery.git" },
-  "devDependencies": { "jest": "^29.0.0" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shuai-yemao/them-delivery.git"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "js-yaml": "3.15.2"
+  },
   "license": "MIT"
 }
