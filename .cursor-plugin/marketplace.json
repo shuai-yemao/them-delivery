@@ -1,12 +1,12 @@
 {
   "name": "them-delivery",
   "owner": { "name": "TNSH" },
-  "metadata": { "description": "THEM Delivery — embedded build, flash, observation, debug and release Skills." },
+  "metadata": { "description": "THEM Delivery — embedded build, flash, observation and debug Skills." },
   "plugins": [
     {
       "name": "them-delivery",
       "source": ".",
-      "description": "THEM Delivery: embedded build, flash, runtime observation, debug and release lifecycle.",
+      "description": "THEM Delivery: embedded build, flash, runtime observation and debug.",
       "version": "1.1.1",
       "author": { "name": "TNSH" },
       "repository": "https://github.com/shuai-yemao/them-delivery",

@@ -15,9 +15,7 @@ describe('DevOps plugin package contract', () => {
     expect(validateDescriptor(plugin.descriptor).valid).toBe(true);
     expect(plugin.descriptor.id).toBe('them-delivery');
     expect(plugin.sourceSkills).toEqual([
-      'git-repository-audit', 'git-branch-worktree', 'git-change-commit', 'git-integration', 'git-remote-sync', 'git-tags', 'git-recovery',
       'linker-layout-analysis', 'linker-script-authoring', 'linker-error-diagnosis',
-      'release-ota-package', 'release-version-management', 'release-ota-architecture', 'release-ota-deployment', 'release-ota-recovery',
       'build-preflight', 'build-failure-diagnosis',
       'build-cmake', 'build-iar', 'build-idf', 'build-keil', 'build-makefile', 'build-platformio',
       'flash-preflight', 'flash-batch', 'flash-algorithm',
@@ -38,11 +36,11 @@ describe('DevOps plugin package contract', () => {
   });
 
   test('provides a passing standalone plugin validator', () => {
-    expect(validatePlugin()).toMatchObject({ valid: true, skillCount: 47 });
+    expect(validatePlugin()).toMatchObject({ valid: true, skillCount: 35 });
   });
 
   test('registers local paths without monorepo catalog dependencies', () => {
-    expect(skillMap.skills).toHaveLength(47);
+    expect(skillMap.skills).toHaveLength(35);
     expect(skillMap.skills.every(({ path }) => path.startsWith('skills/'))).toBe(true);
     expect(skillMap.skills.map(({ id }) => id)).toEqual(plugin.sourceSkills);
     expect(require('fs').readFileSync(require('path').join(__dirname, '..', 'scripts', 'validate.js'), 'utf8'))
