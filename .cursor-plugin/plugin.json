@@ -1,7 +1,7 @@
 {
   "name": "them-delivery",
   "version": "1.1.1",
-  "description": "THEM Delivery：嵌入式构建、烧录、运行时观测、调试与发布闭环。",
+  "description": "THEM Delivery：嵌入式构建、烧录、运行时观测与调试。",
   "skills": [
     "./skills/"
   ],

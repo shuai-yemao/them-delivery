@@ -12,6 +12,6 @@ codex plugin marketplace add shuai-yemao/them-delivery --ref main
 
 ## 更新
 
-进入插件管理的「市场」页，在 THEM Delivery 所在行点击「升级」。回到已安装插件，核对版本、中文简介与 47 个注册入口。新会话仍为旧版时按[排障步骤](troubleshooting.md)检查。
+进入插件管理的「市场」页，在 THEM Delivery 所在行点击「升级」。回到已安装插件，核对版本、中文简介与 35 个注册入口。新会话仍为旧版时按[排障步骤](troubleshooting.md)检查。
 
 实际构建需要对应工具链。连接设备还需要匹配的探针、驱动和明确授权。缺少这些条件时可以分析已有日志。

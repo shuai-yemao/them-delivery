@@ -26,7 +26,7 @@
       "./assets/previews/delivery.png"
     ],
     "shortDescription": "从构建日志定位失败原因，核对烧录和调试条件。",
-    "longDescription": "识别工程的构建工具、目标芯片和产物路径，从首条错误追到编译或链接环节。需要上板时，先核对探针、地址和镜像，再规划烧录、日志采集及故障恢复。可单独使用 Git 和 OTA 检查。",
+    "longDescription": "识别工程的构建工具、目标芯片和产物路径，从首条错误追到编译或链接环节。需要上板时，先核对探针、地址和镜像，再规划烧录、日志采集及故障恢复。Git 操作交给 THEM Project Management，固件内 OTA 交给 THEM Architecture。",
     "defaultPrompt": [
       "只读检查当前工程，列出构建入口、工具链和缺少的环境配置。",
       "从构建日志中找出第一条有效错误，区分编译与链接问题，给出复验命令。",
