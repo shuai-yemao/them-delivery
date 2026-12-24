@@ -7,7 +7,7 @@
       "name": "them-delivery",
       "source": ".",
       "description": "THEM Delivery: embedded build, flash, runtime observation and debug.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": { "name": "TNSH" },
       "repository": "https://github.com/shuai-yemao/them-delivery",
       "license": "MIT",

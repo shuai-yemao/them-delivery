@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.3.0 · 2026-12-24
+
+- e908c3c8 feat(skills): drop Git and DevOps OTA Skills after ownership handoff
+
 ## 1.2.0 · 2026-12-20
 
 - 203f467b feat(codex): add THEM delivery branding, Chinese prompts and skill guides
